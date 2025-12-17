@@ -48,6 +48,14 @@ function App() {
     level: 'Good'
   }
 
+  const employee2: typeof Employee =  {
+    name: "Employee 2",
+    age: 18,
+    jobTitle: "Software Dev",
+    degree: Degree.BACHELORS,
+    level: 'Bad'
+  }
+
   const Dog: Dog = {
     name: "lulu",
     leg_count: 4,
@@ -61,7 +69,9 @@ function App() {
   useEffect(() => {
     console.log(total(7, 11));
     console.log(Employee);
+    console.log(employee2);
     console.log(Dog);
+    console.log(people);
   }, [])
 
   return (
