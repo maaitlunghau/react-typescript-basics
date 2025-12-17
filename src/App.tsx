@@ -4,6 +4,14 @@ import viteLogo from '/vite.svg'
 import './App.css'
 import Count from './components/Count'
 
+// enum
+enum Degree { // enum default: return the index element
+  ASSOCIATES = "ASSOCIATES",
+  BACHELORS = "BACHELORS",
+  MASTERS = "MASTERS",
+  DOCTORATE = "DOCTORATE"
+};
+
 // type
 type People = {
   name: string;
@@ -26,6 +34,7 @@ interface Dog extends Animal {
   gender: string
 }
 
+
 function App() {
   const [count, setCount] = useState<number>(0);
   const [people, setPeople] = useState<People>();
@@ -34,7 +43,7 @@ function App() {
     name: "Employee",
     age: 48,
     jobTitle: "Software Engineer",
-    degree: "Master"
+    degree: Degree.ASSOCIATES
   }
 
   const Dog: Dog = {
