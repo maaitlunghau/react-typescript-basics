@@ -16,7 +16,8 @@ enum Degree { // enum default: return the index element
 type People = {
   name: string;
   age: number;
-  location?: string
+  location?: string,
+  level?: string | number | Degree
 }
 
 type Employee = People & { // can extend more 
@@ -43,7 +44,8 @@ function App() {
     name: "Employee",
     age: 48,
     jobTitle: "Software Engineer",
-    degree: Degree.ASSOCIATES
+    degree: Degree.ASSOCIATES,
+    level: 'Good'
   }
 
   const Dog: Dog = {
