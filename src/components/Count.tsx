@@ -6,10 +6,13 @@
 
 interface IProps {
     count: number; 
-    setCount: React.Dispatch<React.SetStateAction<number>>
+    setCount: React.Dispatch<React.SetStateAction<number>>;
+    total: (a: number, b:number) => string
 }
 
-function Count({ count, setCount } : IProps) {
+function Count({ count, setCount, total } : IProps) {
+    console.log(total(7, 11));
+
     return (
         <div className="card">
             <button onClick={() => setCount((count) => count + 1)}>
