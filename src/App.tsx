@@ -4,8 +4,44 @@ import viteLogo from '/vite.svg'
 import './App.css'
 import Count from './components/Count'
 
+// type
+type People = {
+  name: string;
+  age: number;
+  location?: string
+}
+
+type Employee = People & { // can extend more 
+  jobTitle: string
+  degree: string
+}
+
+// interface
+interface Animal {
+  leg_count: number,
+  name: string
+}
+
+interface Dog extends Animal {
+  gender: string
+}
+
 function App() {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState<number>(0);
+  const [people, setPeople] = useState<People>();
+
+  const Employee: Employee = {
+    name: "Employee",
+    age: 48,
+    jobTitle: "Software Engineer",
+    degree: "Master"
+  }
+
+  const Dog: Dog = {
+    name: "lulu",
+    leg_count: 4,
+    gender: "female"
+  }
 
   function total(number1: number, number2: number): string {
       return String(number1 + number2);
@@ -13,6 +49,8 @@ function App() {
 
   useEffect(() => {
     console.log(total(7, 11));
+    console.log(Employee);
+    console.log(Dog);
   }, [])
 
   return (
