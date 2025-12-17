@@ -35,10 +35,24 @@ interface Dog extends Animal {
   gender: string
 }
 
+type ApiResponse<DataType> = {
+  data: DataType,
+  status: "success" | "failure"
+}
+
+type BookResponse = {
+  data: { id: number; bookName: string },
+  status: "success" | "failure"
+}
 
 function App() {
   const [count, setCount] = useState<number>(0);
   const [people, setPeople] = useState<People>();
+
+  const userResponse: ApiResponse<{ id: number; username: string }> = {
+    data: { id: 1, username: "maaitlunghau" },
+    status: "success"
+  }
 
   const Employee: Employee = {
     name: "Employee",
@@ -72,6 +86,7 @@ function App() {
     console.log(employee2);
     console.log(Dog);
     console.log(people);
+    console.log(userResponse);
   }, [])
 
   return (
